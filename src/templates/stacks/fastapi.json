@@ -1,0 +1,34 @@
+{
+  "name": "fastapi",
+  "displayName": "FastAPI (Python)",
+  "description": "FastAPI with SQLAlchemy, Pydantic, and async support",
+  "alwaysInclude": ["README.md", "requirements.txt", "pyproject.toml", "app/models/**", "app/schemas/**", "app/core/**"],
+  "alwaysExclude": ["__pycache__/**", "*.pyc", ".venv/**", ".env*", "alembic/versions/**"],
+  "compress": ["app/routers/**", "tests/**", "docs/**"],
+  "taskProfiles": {
+    "completion": { "maxTokens": 2000, "model": "claude-haiku-4-5-20251001" },
+    "bugfix":     { "maxTokens": 10000, "model": "claude-sonnet-4-6" },
+    "review":     { "maxTokens": 15000, "model": "claude-sonnet-4-6" },
+    "architecture":{ "maxTokens": 25000, "model": "claude-opus-4-6" }
+  },
+  "promptTemplates": [
+    {
+      "name": "FastAPI Endpoint",
+      "prompt": "Create a FastAPI endpoint {method} {path} that {description}. Include Pydantic schemas, dependency injection, and proper HTTP status codes."
+    },
+    {
+      "name": "Alembic Migration",
+      "prompt": "Generate an Alembic migration for: {description}. Include upgrade and downgrade functions."
+    },
+    {
+      "name": "Async Service",
+      "prompt": "Create an async service class for {description} following the repository pattern with SQLAlchemy."
+    }
+  ],
+  "conventions": [
+    "Use async/await for all database operations",
+    "Pydantic v2 for request/response schemas",
+    "Dependency injection for DB sessions",
+    "Alembic for database migrations"
+  ]
+}

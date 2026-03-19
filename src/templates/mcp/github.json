@@ -1,0 +1,68 @@
+{
+  "name": "github",
+  "displayName": "GitHub",
+  "version": "1.0.0",
+  "description": "GitHub MCP — PRs, issues, actions, repos, code search",
+  "category": "devops",
+  "icon": "🐙",
+  "auth": {
+    "type": "pat",
+    "fields": [
+      { "key": "personal_access_token", "label": "Personal Access Token", "secret": true },
+      { "key": "default_repo", "label": "Default Repo (owner/repo)", "secret": false }
+    ]
+  },
+  "tokenProfile": {
+    "contextWeight": "medium",
+    "alwaysInclude": ["open_prs", "failing_checks"],
+    "onDemand": ["pr_diff", "issue_comments", "action_logs", "file_contents"],
+    "compress": ["closed_issues", "merged_prs", "old_comments"]
+  },
+  "tools": [
+    { "name": "get_pr", "description": "Fetch pull request details", "tokenCost": "medium" },
+    { "name": "get_pr_diff", "description": "Get PR diff/changes", "tokenCost": "high" },
+    { "name": "create_pr_review", "description": "Post a review on a PR", "tokenCost": "medium" },
+    { "name": "get_issue", "description": "Fetch issue details", "tokenCost": "low" },
+    { "name": "create_issue", "description": "Create a new issue", "tokenCost": "low" },
+    { "name": "update_issue", "description": "Update issue status/labels", "tokenCost": "low" },
+    { "name": "get_actions_run", "description": "Get GitHub Actions run details", "tokenCost": "medium" },
+    { "name": "get_file_contents", "description": "Read file from repo", "tokenCost": "variable" },
+    { "name": "search_code", "description": "Search code across repo", "tokenCost": "medium" },
+    { "name": "list_branches", "description": "List repository branches", "tokenCost": "low" },
+    { "name": "get_commit", "description": "Get commit details", "tokenCost": "low" },
+    { "name": "create_branch", "description": "Create a new branch", "tokenCost": "low" }
+  ],
+  "promptTemplates": [
+    {
+      "name": "PR Code Review",
+      "prompt": "Review PR #{pr_number} for bugs, security issues, and code quality. Provide specific line-level feedback.",
+      "taskType": "review",
+      "estimatedTokens": 8000
+    },
+    {
+      "name": "Fix Failing CI",
+      "prompt": "Analyze failing GitHub Actions run {run_id} and suggest exact fixes for the failures.",
+      "taskType": "bugfix",
+      "estimatedTokens": 5000
+    },
+    {
+      "name": "Issue to Implementation Plan",
+      "prompt": "Create a detailed implementation plan for GitHub issue #{issue_id} with subtasks and file changes needed.",
+      "taskType": "architecture",
+      "estimatedTokens": 4000
+    },
+    {
+      "name": "Auto-generate PR description",
+      "prompt": "Generate a clear PR description for the diff in PR #{pr_number} including summary, changes, and testing notes.",
+      "taskType": "documentation",
+      "estimatedTokens": 3000
+    }
+  ],
+  "useCases": [
+    "Automated PR code reviews",
+    "CI/CD failure analysis",
+    "Issue-to-code implementation planning",
+    "Auto-generate PR descriptions",
+    "Security vulnerability scanning"
+  ]
+}

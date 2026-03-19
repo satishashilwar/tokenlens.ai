@@ -1,0 +1,56 @@
+{
+  "name": "postgres",
+  "displayName": "PostgreSQL",
+  "version": "1.0.0",
+  "description": "PostgreSQL MCP — schema introspection, queries, migrations",
+  "category": "databases",
+  "icon": "🐘",
+  "auth": {
+    "type": "connection_string",
+    "fields": [
+      { "key": "connection_string", "label": "Connection String (postgresql://user:pass@host:5432/db)", "secret": true }
+    ]
+  },
+  "tokenProfile": {
+    "contextWeight": "low",
+    "alwaysInclude": ["schema_summary"],
+    "onDemand": ["table_details", "indexes", "query_results"],
+    "compress": ["table_data", "query_history"]
+  },
+  "tools": [
+    { "name": "get_schema", "description": "Get full database schema", "tokenCost": "medium" },
+    { "name": "get_table", "description": "Get table structure and sample rows", "tokenCost": "low" },
+    { "name": "run_query", "description": "Execute a read-only SQL query", "tokenCost": "variable" },
+    { "name": "explain_query", "description": "Get EXPLAIN ANALYZE for a query", "tokenCost": "medium" },
+    { "name": "list_tables", "description": "List all tables in schema", "tokenCost": "low" },
+    { "name": "get_indexes", "description": "Get indexes for a table", "tokenCost": "low" },
+    { "name": "get_migrations", "description": "List recent migrations", "tokenCost": "low" }
+  ],
+  "promptTemplates": [
+    {
+      "name": "Query Optimization",
+      "prompt": "Analyze this slow query and suggest optimizations including indexes: {query}",
+      "taskType": "review",
+      "estimatedTokens": 3000
+    },
+    {
+      "name": "Generate Migration",
+      "prompt": "Generate a SQL migration to: {description}. Use PostgreSQL syntax with up/down migrations.",
+      "taskType": "generation",
+      "estimatedTokens": 2000
+    },
+    {
+      "name": "Schema Analysis",
+      "prompt": "Analyze the schema and identify: missing indexes, normalization issues, and performance risks.",
+      "taskType": "review",
+      "estimatedTokens": 5000
+    }
+  ],
+  "useCases": [
+    "Query performance optimization",
+    "Schema review and normalization",
+    "Migration generation",
+    "Index recommendations",
+    "Data exploration"
+  ]
+}

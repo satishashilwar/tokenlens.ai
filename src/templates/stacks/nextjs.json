@@ -1,0 +1,34 @@
+{
+  "name": "nextjs",
+  "displayName": "Next.js (Full-Stack)",
+  "description": "Next.js App Router / Pages Router with TypeScript",
+  "alwaysInclude": ["README.md", "next.config.*", "src/types/**", "src/lib/**", "prisma/schema.prisma"],
+  "alwaysExclude": [".next/**", "node_modules/**", "*.lock", ".env*", "out/**"],
+  "compress": ["src/components/**", "public/**", "docs/**"],
+  "taskProfiles": {
+    "completion": { "maxTokens": 2000, "model": "claude-haiku-4-5-20251001" },
+    "bugfix":     { "maxTokens": 12000, "model": "claude-sonnet-4-6" },
+    "review":     { "maxTokens": 15000, "model": "claude-sonnet-4-6" },
+    "architecture":{ "maxTokens": 25000, "model": "claude-opus-4-6" }
+  },
+  "promptTemplates": [
+    {
+      "name": "API Route Generator",
+      "prompt": "Generate a Next.js App Router API route at {path} that {description}. Include TypeScript types and error handling."
+    },
+    {
+      "name": "Server Component",
+      "prompt": "Create a Next.js Server Component for {description} with proper data fetching and loading states."
+    },
+    {
+      "name": "Next.js Performance Review",
+      "prompt": "Review this Next.js page/component for: unnecessary client components, missing Suspense boundaries, unoptimized images, and hydration issues."
+    }
+  ],
+  "conventions": [
+    "Use App Router by default",
+    "Prefer Server Components over Client Components",
+    "Use TypeScript strict mode",
+    "API routes in app/api/ directory"
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "name": "tokenlens-ai",
+  "displayName": "TokenLens AI",
+  "description": "Intelligent token middleware for AI developers — optimize LLM context, route models, manage MCP servers",
+  "version": "0.1.0",
+  "publisher": "tokenlens-ai",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tokenlens-ai/tokenlens-ai"
+  },
+  "bugs": {
+    "url": "https://github.com/tokenlens-ai/tokenlens-ai/issues"
+  },
+  "homepage": "https://github.com/tokenlens-ai/tokenlens-ai#readme",
+  "keywords": [
+    "ai",
+    "llm",
+    "token",
+    "optimization",
+    "claude",
+    "openai",
+    "mcp",
+    "middleware",
+    "developer-tools",
+    "context"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "tokenlens.openDashboard",
+        "title": "TokenLens AI: Open Dashboard"
+      },
+      {
+        "command": "tokenlens.selectStack",
+        "title": "TokenLens AI: Select Stack Template"
+      },
+      {
+        "command": "tokenlens.configureMCP",
+        "title": "TokenLens AI: Configure MCP Servers"
+      },
+      {
+        "command": "tokenlens.sendRequest",
+        "title": "TokenLens AI: Send Optimized Request"
+      },
+      {
+        "command": "tokenlens.showTokenUsage",
+        "title": "TokenLens AI: Show Token Usage"
+      },
+      {
+        "command": "tokenlens.clearSession",
+        "title": "TokenLens AI: Clear Session"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "tokenlens",
+          "title": "TokenLens AI",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "tokenlens": [
+        {
+          "id": "tokenlens.sidebar",
+          "name": "TokenLens AI",
+          "type": "webview"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "TokenLens AI",
+      "properties": {
+        "tokenlens.anthropicApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Anthropic API key for Claude models"
+        },
+        "tokenlens.openaiApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "OpenAI API key"
+        },
+        "tokenlens.ollamaBaseUrl": {
+          "type": "string",
+          "default": "http://localhost:11434",
+          "description": "Ollama base URL for local models"
+        },
+        "tokenlens.defaultProvider": {
+          "type": "string",
+          "enum": ["anthropic", "openai", "ollama"],
+          "default": "anthropic",
+          "description": "Default LLM provider"
+        },
+        "tokenlens.dailyTokenLimit": {
+          "type": "number",
+          "default": 500000,
+          "description": "Daily token usage limit"
+        },
+        "tokenlens.alertThreshold": {
+          "type": "number",
+          "default": 0.8,
+          "description": "Alert when token usage reaches this fraction of daily limit"
+        },
+        "tokenlens.stackTemplate": {
+          "type": "string",
+          "enum": ["nextjs", "fastapi", "django", "react-native", "flutter", "go-gin", "rust-axum", "custom"],
+          "default": "custom",
+          "description": "Project stack template"
+        },
+        "tokenlens.enablePIIDetection": {
+          "type": "boolean",
+          "default": true,
+          "description": "Detect and warn about PII before sending to cloud LLMs"
+        },
+        "tokenlens.enablePromptCaching": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable prompt caching for stable context"
+        },
+        "tokenlens.maxContextTokens": {
+          "type": "number",
+          "default": 20000,
+          "description": "Maximum tokens per request after optimization"
+        }
+      }
+    },
+    "menus": {
+      "editor/context": [
+        {
+          "command": "tokenlens.sendRequest",
+          "group": "tokenlens"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "test": "node ./out/test/runTest.js",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.36.3",
+    "openai": "^4.77.0",
+    "js-tiktoken": "^1.0.15",
+    "axios": "^1.7.9"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "typescript": "^5.3.0",
+    "@vscode/test-electron": "^2.3.0",
+    "@vscode/vsce": "^2.24.0"
+  }
+}

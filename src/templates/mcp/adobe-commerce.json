@@ -1,0 +1,88 @@
+{
+  "name": "adobe-commerce",
+  "displayName": "Adobe Commerce (Magento)",
+  "version": "1.0.0",
+  "description": "Adobe Commerce MCP — products, orders, customers, catalog, inventory",
+  "category": "ecommerce",
+  "icon": "🛒",
+  "auth": {
+    "type": "oauth1",
+    "fields": [
+      { "key": "base_url", "label": "Store Base URL (e.g. https://store.example.com)", "secret": false },
+      { "key": "consumer_key", "label": "Consumer Key", "secret": false },
+      { "key": "consumer_secret", "label": "Consumer Secret", "secret": true },
+      { "key": "access_token", "label": "Access Token", "secret": true },
+      { "key": "token_secret", "label": "Token Secret", "secret": true }
+    ]
+  },
+  "tokenProfile": {
+    "contextWeight": "medium",
+    "alwaysInclude": ["store_config", "attribute_sets"],
+    "onDemand": ["orders", "customers", "inventory", "cms_pages"],
+    "compress": ["product_descriptions", "cms_blocks", "customer_history"]
+  },
+  "tools": [
+    { "name": "get_product", "description": "Fetch product by SKU", "tokenCost": "low" },
+    { "name": "search_products", "description": "Search catalog with filters (name, category, price)", "tokenCost": "medium" },
+    { "name": "create_product", "description": "Create a new product", "tokenCost": "medium" },
+    { "name": "update_product", "description": "Update product details or attributes", "tokenCost": "low" },
+    { "name": "get_order", "description": "Fetch order details by ID", "tokenCost": "low" },
+    { "name": "search_orders", "description": "Search orders by status, date, customer", "tokenCost": "medium" },
+    { "name": "update_order_status", "description": "Update order status", "tokenCost": "low" },
+    { "name": "get_customer", "description": "Fetch customer profile by ID or email", "tokenCost": "low" },
+    { "name": "update_inventory", "description": "Update stock quantity for a SKU", "tokenCost": "low" },
+    { "name": "get_inventory", "description": "Get stock levels for SKUs", "tokenCost": "low" },
+    { "name": "get_category", "description": "Fetch category tree", "tokenCost": "medium" },
+    { "name": "run_report", "description": "Generate sales/inventory reports", "tokenCost": "high" },
+    { "name": "get_cms_page", "description": "Fetch CMS page content", "tokenCost": "low" },
+    { "name": "update_cms_page", "description": "Update CMS page content", "tokenCost": "low" },
+    { "name": "create_cart", "description": "Create a guest or customer cart", "tokenCost": "low" },
+    { "name": "get_attribute_set", "description": "Fetch product attribute sets", "tokenCost": "low" }
+  ],
+  "promptTemplates": [
+    {
+      "name": "Analyze Low Stock",
+      "prompt": "Check inventory levels and list all products with stock below {threshold}. Group by category and suggest reorder priorities.",
+      "taskType": "analysis",
+      "estimatedTokens": 3000
+    },
+    {
+      "name": "Order Investigation",
+      "prompt": "Investigate order {order_id}: summarize status, items, shipping, and any payment or fulfillment issues.",
+      "taskType": "lookup",
+      "estimatedTokens": 2000
+    },
+    {
+      "name": "SEO Product Description",
+      "prompt": "Rewrite product descriptions for SKUs {sku_list} to be SEO-optimized, engaging, and under 200 words each.",
+      "taskType": "generation",
+      "estimatedTokens": 5000
+    },
+    {
+      "name": "Sales Report Summary",
+      "prompt": "Generate a sales summary for {date_range}: top products, revenue by category, and trends vs prior period.",
+      "taskType": "analysis",
+      "estimatedTokens": 4000
+    },
+    {
+      "name": "Bulk Product Update",
+      "prompt": "Update the following product attributes for SKUs in {sku_list}: {attributes}. Apply changes and confirm.",
+      "taskType": "general",
+      "estimatedTokens": 3000
+    },
+    {
+      "name": "Customer Support Context",
+      "prompt": "Fetch customer {email} profile, recent orders, and open issues. Summarize for support agent.",
+      "taskType": "lookup",
+      "estimatedTokens": 2500
+    }
+  ],
+  "useCases": [
+    "Inventory management and low-stock alerts",
+    "Order investigation and support workflows",
+    "Bulk product description generation",
+    "Sales reporting and trend analysis",
+    "Customer support context injection",
+    "CMS content updates"
+  ]
+}

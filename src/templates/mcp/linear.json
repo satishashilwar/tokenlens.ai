@@ -1,0 +1,50 @@
+{
+  "name": "linear",
+  "displayName": "Linear",
+  "version": "1.0.0",
+  "description": "Linear MCP — issues, cycles, projects, teams",
+  "category": "project-management",
+  "icon": "⚡",
+  "auth": {
+    "type": "api_key",
+    "fields": [
+      { "key": "api_key", "label": "Linear API Key", "secret": true }
+    ]
+  },
+  "tokenProfile": {
+    "contextWeight": "medium",
+    "alwaysInclude": ["active_cycle", "my_issues"],
+    "onDemand": ["project_issues", "comments", "roadmap"],
+    "compress": ["completed_issues", "old_cycles"]
+  },
+  "tools": [
+    { "name": "get_issue", "description": "Fetch issue by ID", "tokenCost": "low" },
+    { "name": "search_issues", "description": "Search issues by query", "tokenCost": "medium" },
+    { "name": "create_issue", "description": "Create a new issue", "tokenCost": "low" },
+    { "name": "update_issue", "description": "Update issue status, assignee, priority", "tokenCost": "low" },
+    { "name": "get_cycle", "description": "Get current cycle and its issues", "tokenCost": "medium" },
+    { "name": "get_project", "description": "Get project details and progress", "tokenCost": "medium" },
+    { "name": "add_comment", "description": "Add comment to an issue", "tokenCost": "low" },
+    { "name": "list_teams", "description": "List all teams", "tokenCost": "low" }
+  ],
+  "promptTemplates": [
+    {
+      "name": "Cycle Review",
+      "prompt": "Review the current cycle: completed issues, in-progress work, blockers, and velocity.",
+      "taskType": "analysis",
+      "estimatedTokens": 4000
+    },
+    {
+      "name": "Issue Breakdown",
+      "prompt": "Break down issue {issue_id} into smaller sub-issues with clear scope and acceptance criteria.",
+      "taskType": "architecture",
+      "estimatedTokens": 3000
+    }
+  ],
+  "useCases": [
+    "Cycle planning and review",
+    "Issue breakdown and estimation",
+    "Roadmap analysis",
+    "Team velocity tracking"
+  ]
+}

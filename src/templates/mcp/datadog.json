@@ -1,0 +1,59 @@
+{
+  "name": "datadog",
+  "displayName": "Datadog",
+  "version": "1.0.0",
+  "description": "Datadog MCP — metrics, logs, traces, monitors, dashboards",
+  "category": "analytics",
+  "icon": "🐶",
+  "auth": {
+    "type": "api_key",
+    "fields": [
+      { "key": "api_key", "label": "Datadog API Key", "secret": true },
+      { "key": "app_key", "label": "Datadog Application Key", "secret": true },
+      { "key": "site", "label": "Datadog Site (e.g. datadoghq.com)", "secret": false }
+    ]
+  },
+  "tokenProfile": {
+    "contextWeight": "medium",
+    "alwaysInclude": ["active_alerts", "service_health"],
+    "onDemand": ["logs", "traces", "metric_data"],
+    "compress": ["historical_metrics", "resolved_alerts"]
+  },
+  "tools": [
+    { "name": "get_metrics", "description": "Query metrics by name and timeframe", "tokenCost": "medium" },
+    { "name": "search_logs", "description": "Search logs with query syntax", "tokenCost": "high" },
+    { "name": "get_traces", "description": "Fetch distributed traces", "tokenCost": "high" },
+    { "name": "list_monitors", "description": "List active monitors and alert status", "tokenCost": "medium" },
+    { "name": "get_monitor", "description": "Get monitor details and history", "tokenCost": "medium" },
+    { "name": "mute_monitor", "description": "Mute a monitor for a duration", "tokenCost": "low" },
+    { "name": "get_dashboard", "description": "Fetch dashboard data", "tokenCost": "medium" },
+    { "name": "list_services", "description": "List APM services and health", "tokenCost": "low" }
+  ],
+  "promptTemplates": [
+    {
+      "name": "Alert Investigation",
+      "prompt": "Investigate alert {alert_name}: check related logs, metrics, and traces to find root cause.",
+      "taskType": "bugfix",
+      "estimatedTokens": 6000
+    },
+    {
+      "name": "Performance Analysis",
+      "prompt": "Analyze service {service_name} performance over the last {timeframe}. Identify bottlenecks and anomalies.",
+      "taskType": "analysis",
+      "estimatedTokens": 5000
+    },
+    {
+      "name": "Incident RCA",
+      "prompt": "Generate a root cause analysis report for the incident at {timestamp} affecting {services}.",
+      "taskType": "documentation",
+      "estimatedTokens": 7000
+    }
+  ],
+  "useCases": [
+    "Alert root cause analysis",
+    "Performance bottleneck investigation",
+    "Log pattern analysis",
+    "SLO/SLA monitoring",
+    "Incident report generation"
+  ]
+}

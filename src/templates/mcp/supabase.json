@@ -1,0 +1,57 @@
+{
+  "name": "supabase",
+  "displayName": "Supabase",
+  "version": "1.0.0",
+  "description": "Supabase MCP — database, auth, storage, edge functions",
+  "category": "databases",
+  "icon": "⚡",
+  "auth": {
+    "type": "api_key",
+    "fields": [
+      { "key": "project_url", "label": "Project URL (https://xxx.supabase.co)", "secret": false },
+      { "key": "service_role_key", "label": "Service Role Key", "secret": true }
+    ]
+  },
+  "tokenProfile": {
+    "contextWeight": "low",
+    "alwaysInclude": ["schema_summary", "rls_policies"],
+    "onDemand": ["table_data", "auth_users", "storage_buckets", "edge_function_logs"],
+    "compress": ["query_history"]
+  },
+  "tools": [
+    { "name": "run_query", "description": "Execute SQL query via Supabase", "tokenCost": "variable" },
+    { "name": "get_schema", "description": "Get database schema and RLS policies", "tokenCost": "medium" },
+    { "name": "list_users", "description": "List auth users", "tokenCost": "medium" },
+    { "name": "get_storage_buckets", "description": "List storage buckets and files", "tokenCost": "low" },
+    { "name": "invoke_edge_function", "description": "Invoke a Supabase Edge Function", "tokenCost": "low" },
+    { "name": "get_edge_function_logs", "description": "Get Edge Function execution logs", "tokenCost": "medium" },
+    { "name": "list_rls_policies", "description": "List Row Level Security policies", "tokenCost": "low" }
+  ],
+  "promptTemplates": [
+    {
+      "name": "RLS Policy Review",
+      "prompt": "Review Row Level Security policies on table {table_name} for security gaps and suggest improvements.",
+      "taskType": "review",
+      "estimatedTokens": 3000
+    },
+    {
+      "name": "Generate RLS Policy",
+      "prompt": "Generate RLS policies for table {table_name} that allow users to only access their own data.",
+      "taskType": "generation",
+      "estimatedTokens": 2000
+    },
+    {
+      "name": "Edge Function Debug",
+      "prompt": "Analyze Edge Function {function_name} logs for errors and suggest fixes.",
+      "taskType": "bugfix",
+      "estimatedTokens": 3000
+    }
+  ],
+  "useCases": [
+    "RLS policy generation and review",
+    "Database schema design",
+    "Edge Function debugging",
+    "Auth user management",
+    "Storage configuration"
+  ]
+}

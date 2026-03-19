@@ -1,0 +1,74 @@
+{
+  "name": "jira",
+  "displayName": "Jira",
+  "version": "1.0.0",
+  "description": "Jira MCP — issues, sprints, epics, boards, comments",
+  "category": "project-management",
+  "icon": "📋",
+  "auth": {
+    "type": "api_token",
+    "fields": [
+      { "key": "base_url", "label": "Jira Base URL (e.g. https://company.atlassian.net)", "secret": false },
+      { "key": "email", "label": "Email", "secret": false },
+      { "key": "api_token", "label": "API Token", "secret": true }
+    ]
+  },
+  "tokenProfile": {
+    "contextWeight": "medium",
+    "alwaysInclude": ["active_sprint", "current_user_issues"],
+    "onDemand": ["epic_details", "comments", "attachments", "linked_issues"],
+    "compress": ["issue_history", "old_comments", "resolved_issues"]
+  },
+  "tools": [
+    { "name": "get_issue", "description": "Fetch Jira issue by key (e.g. PROJ-123)", "tokenCost": "low" },
+    { "name": "search_issues", "description": "JQL-based issue search", "tokenCost": "medium" },
+    { "name": "create_issue", "description": "Create a new issue", "tokenCost": "low" },
+    { "name": "update_issue", "description": "Update issue fields", "tokenCost": "low" },
+    { "name": "transition_issue", "description": "Change issue status (To Do → In Progress → Done)", "tokenCost": "low" },
+    { "name": "add_comment", "description": "Add comment to an issue", "tokenCost": "low" },
+    { "name": "get_sprint", "description": "Get sprint details and issues", "tokenCost": "medium" },
+    { "name": "get_epic", "description": "Get epic and its child issues", "tokenCost": "medium" },
+    { "name": "create_subtask", "description": "Create a subtask under an issue", "tokenCost": "low" },
+    { "name": "get_board", "description": "Get board columns and issue counts", "tokenCost": "medium" },
+    { "name": "assign_issue", "description": "Assign issue to a user", "tokenCost": "low" }
+  ],
+  "promptTemplates": [
+    {
+      "name": "Sprint Planning Summary",
+      "prompt": "Summarize the current sprint issues, highlight blockers, and suggest prioritization for the team.",
+      "taskType": "analysis",
+      "estimatedTokens": 5000
+    },
+    {
+      "name": "Bug to Code Fix",
+      "prompt": "Given Jira bug {issue_key}, analyze the description and steps to reproduce, then suggest a specific code fix.",
+      "taskType": "bugfix",
+      "estimatedTokens": 4000
+    },
+    {
+      "name": "Epic Breakdown",
+      "prompt": "Break down epic {epic_key} into detailed development subtasks with acceptance criteria for each.",
+      "taskType": "architecture",
+      "estimatedTokens": 6000
+    },
+    {
+      "name": "Auto-create Subtasks",
+      "prompt": "For issue {issue_key}, automatically generate and create implementation subtasks in Jira.",
+      "taskType": "general",
+      "estimatedTokens": 3000
+    },
+    {
+      "name": "Release Notes",
+      "prompt": "Generate release notes from all resolved issues in sprint {sprint_name}.",
+      "taskType": "documentation",
+      "estimatedTokens": 4000
+    }
+  ],
+  "useCases": [
+    "Sprint planning and retrospective summaries",
+    "Bug-to-code-fix workflow",
+    "Auto-create subtasks from epics",
+    "Release notes generation",
+    "Velocity and blocker analysis"
+  ]
+}

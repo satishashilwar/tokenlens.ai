@@ -1,0 +1,57 @@
+{
+  "name": "slack",
+  "displayName": "Slack",
+  "version": "1.0.0",
+  "description": "Slack MCP — channels, messages, threads, users",
+  "category": "communication",
+  "icon": "💬",
+  "auth": {
+    "type": "bot_token",
+    "fields": [
+      { "key": "bot_token", "label": "Bot OAuth Token (xoxb-...)", "secret": true },
+      { "key": "default_channel", "label": "Default Channel ID", "secret": false }
+    ]
+  },
+  "tokenProfile": {
+    "contextWeight": "low",
+    "alwaysInclude": [],
+    "onDemand": ["channel_messages", "thread_replies", "user_profile"],
+    "compress": ["old_messages", "channel_history"]
+  },
+  "tools": [
+    { "name": "send_message", "description": "Send a message to a channel", "tokenCost": "low" },
+    { "name": "get_channel_history", "description": "Fetch recent messages from a channel", "tokenCost": "medium" },
+    { "name": "get_thread", "description": "Get all replies in a thread", "tokenCost": "medium" },
+    { "name": "search_messages", "description": "Search messages across workspace", "tokenCost": "medium" },
+    { "name": "get_user", "description": "Get user profile", "tokenCost": "low" },
+    { "name": "post_reply", "description": "Reply to a thread", "tokenCost": "low" },
+    { "name": "list_channels", "description": "List workspace channels", "tokenCost": "low" }
+  ],
+  "promptTemplates": [
+    {
+      "name": "Summarize Channel Discussion",
+      "prompt": "Summarize the key decisions and action items from the last {n} messages in channel {channel}.",
+      "taskType": "analysis",
+      "estimatedTokens": 3000
+    },
+    {
+      "name": "Draft Announcement",
+      "prompt": "Draft a Slack announcement for: {topic}. Keep it concise, use emojis, and include action items.",
+      "taskType": "generation",
+      "estimatedTokens": 1000
+    },
+    {
+      "name": "Incident Summary",
+      "prompt": "Summarize the incident discussion in {channel} from {start_time} to {end_time} with timeline and RCA.",
+      "taskType": "analysis",
+      "estimatedTokens": 4000
+    }
+  ],
+  "useCases": [
+    "Summarize long channel discussions",
+    "Draft team announcements",
+    "Incident post-mortem summaries",
+    "Action item extraction",
+    "Cross-channel search"
+  ]
+}
